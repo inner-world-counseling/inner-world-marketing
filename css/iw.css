@@ -422,3 +422,29 @@ main li{overflow-wrap:break-word}
 .help-group ul{margin:0;padding-left:1.15rem}
 .help-group li{margin-bottom:.35rem}
 .help-group li a{text-decoration:underline;text-underline-offset:2px}
+/* ---------- Accent (tomato red) ----------
+   --iw-accent: decorative and large elements only (never small body text).
+   --iw-accent-btn / -hover: booking buttons; white text on #D63A26 is 4.7:1 (AA). */
+:root{--iw-accent:#e8412c;--iw-accent-btn:#D63A26;--iw-accent-btn-hover:#B52F1C}
+.iw-eyebrow::before{content:"";display:inline-block;width:22px;height:2px;margin-right:12px;background:var(--iw-accent);vertical-align:middle;position:relative;top:-1px}
+.iw-rule{background:var(--iw-accent)}
+.iw-start__num{background:var(--iw-accent)}
+.iw-step3__num{color:var(--iw-accent)}
+.iw-who svg{stroke:var(--iw-accent)}
+.iw-quote{border-left:4px solid var(--iw-accent)}
+.iw-intro__cols p{border-left-color:var(--iw-accent)}
+.iw-plus{color:var(--iw-accent)}
+.iw-link,.iw-link:hover,.iw-link:focus-visible{border-bottom-color:var(--iw-accent)}
+/* Booking buttons: every SimplePractice booking widget button (header, mobile menu, hero, closing CTA,
+   inner pages; not the /contact/ "Contact" form widget) and the inner pages' booking .btn--primary links. */
+a.spwidget-button:not([data-spwidget-contact]),
+a.btn--primary[href="/appointment-request/"],
+a.btn--primary[href^="https://deirdre-kuvaas.clientsecure.me"]{background:var(--iw-accent-btn);border-color:var(--iw-accent-btn);color:#fff}
+a.spwidget-button:not([data-spwidget-contact]):hover,a.spwidget-button:not([data-spwidget-contact]):focus-visible,
+a.btn--primary[href="/appointment-request/"]:hover,a.btn--primary[href="/appointment-request/"]:focus-visible,
+a.btn--primary[href^="https://deirdre-kuvaas.clientsecure.me"]:hover,a.btn--primary[href^="https://deirdre-kuvaas.clientsecure.me"]:focus-visible{background:var(--iw-accent-btn-hover);border-color:var(--iw-accent-btn-hover);color:#fff}
+a.spwidget-button:not([data-spwidget-contact]):focus-visible,
+a.btn--primary[href="/appointment-request/"]:focus-visible,
+a.btn--primary[href^="https://deirdre-kuvaas.clientsecure.me"]:focus-visible{outline:2px solid var(--iw-green);outline-offset:3px}
+.iw-close a.spwidget-button:focus-visible{outline-color:#fff}
+.iw-btn--lg.spwidget-button{box-shadow:0 10px 24px rgba(181,47,28,.22)}
