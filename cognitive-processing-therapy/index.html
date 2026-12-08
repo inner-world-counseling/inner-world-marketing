@@ -587,15 +587,27 @@
   <script>
     (function () {
       if (!/(^|\.)deirdrekuvaas\.com$/.test(location.hostname)) return;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-KR0PGMD050';
-      document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){ dataLayer.push(arguments); }
-      window.gtag = gtag;
-      gtag('js', new Date());
-      gtag('config', 'G-KR0PGMD050');
+      // GA4 loads (and sends page_view) only after the first real interaction,
+      // so visits that never interact (bots) are not counted. Events sent after
+      // that, like consult_click, queue in dataLayer until gtag.js arrives.
+      // click covers assistive tech that activates a link without key/pointer events.
+      var EVENTS = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'click'];
+      var started = false;
+      function start() {
+        if (started) return;
+        started = true;
+        EVENTS.forEach(function (t) { window.removeEventListener(t, start, true); });
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'G-KR0PGMD050');
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-KR0PGMD050';
+        document.head.appendChild(s);
+      }
+      EVENTS.forEach(function (t) { window.addEventListener(t, start, { capture: true, passive: true }); });
     })();
   </script>
 </body>
