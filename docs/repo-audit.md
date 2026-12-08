@@ -52,13 +52,14 @@ This file is the standing context for future agent runs and should be read first
 - `fargo-moorhead-therapy/`
   - `index.html`: Fargo-Moorhead metro landing page. Carries its own `@graph`, a 6-question `FAQPage` (4 until 2026-10-27, 5 until 2026-11-07), and five `City` `areaServed` nodes (Fargo, West Fargo, Horace on the ND side; Moorhead, Dilworth on the MN side). Added to this inventory 2026-09-28 — the page predates the entry.
 - `fonts/`
+  - `cormorant-garamond-latin.woff2`, `cormorant-garamond-italic-latin.woff2`: self-hosted heading font (latin subset from Google Fonts; variable upright 300-700, static italic 500), added 2026-12-07 with `@font-face` in `css/iw.css`. `OFL-CormorantGaramond.txt`, `OFL-WorkSans.txt`: SIL OFL 1.1 license files for the two families.
   - `satisfy-regular.woff2`: WOFF2 web font asset for accent script typography.
   - `work-sans-300.woff2`: WOFF2 web font asset (Light).
   - `work-sans-400.woff2`: WOFF2 web font asset (Regular).
   - `work-sans-500.woff2`: WOFF2 web font asset (Medium).
   - `work-sans-600.woff2`: WOFF2 web font asset (Semi-Bold).
   - `work-sans-latin-ext.woff2`: WOFF2 web font asset subset.
-  - `work-sans-latin.woff2`: WOFF2 web font asset subset.
+  - `work-sans-latin.woff2`: WOFF2 web font asset subset (variable, latin; byte-identical to the Google Fonts file). Since 2026-12-07 also the Work Sans source for `css/iw.css` `@font-face`, preloaded on every page with `cormorant-garamond-latin.woff2`.
   - `work-sans-vietnamese.woff2`: WOFF2 web font asset subset.
 - `im-an-empath-and-other-lies-we-tell-ourselves-to-avoid-boundaries/`
   - `index.html`: Blog article post on boundaries and empath identification.
@@ -67,7 +68,8 @@ This file is the standing context for future agent runs and should be read first
   - `deirdre-kuvaas-headshot.webp`: Headshot photograph of Deirdre Kuvaas.
   - `deirdre-kuvaas-trauma-therapist-nd-mn-oh-ut.webp`: Hero and bio section image asset (renamed 2026-08-16 from `deirdre-kuvaas-trauma-specialist-mn-oh-ut.webp`; old path 301s).
   - `deirdre-kuvaas.jpg`: Legacy headshot photo asset.
-  - `hero-banner-leaves.webp`: Decorative background banner graphic.
+  - `hero-banner-leaves.webp`: Decorative background banner graphic. Since 2026-12-07 used only by `404.html` (inner pages moved to the new heroes).
+  - `online-therapy-north-dakota-prairie-sunset-hero.webp`, `online-therapy-minnesota-river-sunrise-hero.webp`, `online-anxiety-therapy-calm-pond-hero.webp`, `online-trauma-therapy-new-growth-hero.webp`, `online-emdr-therapy-river-stones-hero.webp`, `cognitive-processing-therapy-forest-path-hero.webp`: 1600x900 inner-page hero photos (2026-12-07); Fargo-Moorhead reuses the homepage `online-therapy-lake-sunrise-hero.webp`.
   - `inner-world-counseling-logo-secondary.png`: Secondary practice logo image.
   - `inner-world-counseling-logo.png`: Primary practice logo image.
   - `meditation-practice.webp`: Content topic graphic asset.
@@ -78,7 +80,7 @@ This file is the standing context for future agent runs and should be read first
 - `individual-therapy/`
   - `index.html`: Specialty page for individual adult therapy.
 - `js/`
-  - `main.js`: Main client-side script for mobile navigation, header scroll styles, footer copyright year, and FAQ toggles. Since 2026-10-27 it also holds the dormant waitlist popup, switched by `const WAITLIST_ACTIVE = false;` on its first lines. See the ND emphasis batch entry in section 6. Since 2026-11-07 it also sends a GA4 `consult_click` event on booking-link clicks; see the GA4 entry in section 6.
+  - `main.js`: Main client-side script for mobile navigation, header scroll styles, footer copyright year, and FAQ toggles. Since 2026-10-27 it also holds the dormant waitlist popup, switched by `const WAITLIST_ACTIVE = false;` on its first lines. See the ND emphasis batch entry in section 6. Since 2026-11-07 it also sends a GA4 `consult_click` event on booking-link clicks; see the GA4 entry in section 6. Since 2026-12-07 it also loads the SimplePractice widget script (`integration-1.0.js`) on the first interaction instead of a `<script>` tag in each page; see the inner-heroes entry in section 6.
 - `mental-health-links/`
   - `index.html`: Crisis resources and mental health directory page.
 - `minnesota-telehealth-therapy/`
@@ -859,7 +861,7 @@ The catch-all trailing-slash redirect rule was deliberately removed because Netl
   - **Owner decision:** schema-only property moves do not bump `<lastmod>` (a departure from the CLAUDE.md rule that JSON-LD changes are content).
   - **Open:** validator.schema.org on the PR #120 preview was not machine-verified (rate-limited); confirm one production URL manually.
 - [x] **ACCENT PR #121 (tomato-red "C" accent), branch `accent-tomato-c`. MERGED 2026-12-05 as merge commit `bc2690f`; Netlify production deploy confirmed. Color only (CSS); no copy, schema, link or sitemap changes, so no `<lastmod>` bumps and no IndexNow (owner confirmed skip).** `css/iw.css` gains an Accent section (`--iw-accent` #e8412c decorative/large only; `--iw-accent-btn` #D63A26 and `--iw-accent-btn-hover` #B52F1C for booking buttons). `iw.css?v=20261205` on all 29 pages (including `404.html`). The `/contact/` SimplePractice *Contact* form widget button stays green (not a booking button).
-- [ ] **SUBSTANCE USE = MINNESOTA ONLY (owner-approved 2026-12-05), branch `substance-use-mn-only`.** LADC is MN-only, so every mention that said or implied substance use counseling in ND or OH is limited to Minnesota. No new claims.
+- [x] **SUBSTANCE USE = MINNESOTA ONLY (owner-approved 2026-12-05), PR #122, branch `substance-use-mn-only`. MERGED 2026-12-05 as merge commit `e1083ee`; Netlify production deploy confirmed; IndexNow HTTP 200 for the 7 URLs with `<lastmod>` 2026-12-05 (`/`, `/about/`, `/services/`, ND, OH, Fargo-Moorhead, `/personal-addiction-counseling/`).** LADC is MN-only, so every mention that said or implied substance use counseling in ND or OH is limited to Minnesota. No new claims.
   - Visible (lastmod -> 2026-12-05): `/about/` card *Substance Use Recovery (Minnesota only)*; `/services/` persona heading *4. Substance Use (Addiction & Numbing, Minnesota only)* and card *Substance Use (Minnesota only)*; `/north-dakota-telehealth-therapy/` and `/ohio-telehealth-therapy/` service list *Addiction Counseling (Minnesota only)*; `/fargo-moorhead-therapy/` *substance use (Minnesota clients only)*; `/personal-addiction-counseling/` title family *Online Substance Use Counseling in Minnesota | LADC Support* (owner chose this over the proposed title; the page never had "High-Functioning" in its title or H1).
   - Meta/schema only (no lastmod bump, owner rule: visible changes only): ND og/twitter and OH description/og/twitter descriptions drop "& addiction"; `/appointment-request/` description/og/twitter; `/services/` description/og; homepage `WebSite.description`; `/personal-addiction-counseling/` `Service.areaServed` = Minnesota.
   - Left as is (no ND/OH offer implied, or factual qualification): ND page bio "specialized training in trauma and addiction" (training claim, not an offer; owner: keep); `/about/` "specializing in trauma, anxiety and addiction"; `/faqs/` intake and 42 CFR Part 2 records notes; `/rates-insurance/` privacy notice; `/mental-health-links/` resource metas; `/ptsd/` and blog coping-behavior mentions; `/services/` twitter:description (no states named).
@@ -869,3 +871,12 @@ The catch-all trailing-slash redirect rule was deliberately removed because Netl
 - [ ] **GA4 COUNTS INTERACTING VISITORS ONLY: changed 2026-12-07 on branch `inner-heroes-and-tidy`; takes effect on the production deploy of that PR (record the merge date here). GA4 users, sessions and page views will drop from that date, because visits that never interact (most bots) are no longer counted. Compare periods across this date with care.**
   - The inline loader on every page keeps the `deirdrekuvaas.com` hostname gate, but now defines `gtag`, sends `config` (page_view) and requests gtag.js only on the first `pointerdown`, `touchstart`, `keydown`, `scroll` or `click` (click covers assistive tech that activates a link without key or pointer events). Events after that (`consult_click`, `booking_page_click`) queue in `dataLayer` and are sent once gtag.js loads.
   - Checked locally with the site served under the production hostname and gtag.js stubbed (no real hits): no gtag.js request and no `dataLayer` before interaction; after a booking-button click, scroll or Tab, one gtag.js request and `dataLayer` = js, config, then `consult_click` on the click.
+- [ ] **INNER HEROES + TIDY (2026-12-07), branch `inner-heroes-and-tidy`. HOLD: owner review before merge. Layout, scripts, fonts and footer only, so no `<lastmod>` bumps and no IndexNow (owner rule for this PR: layout only).**
+  - **Heroes (27 inner pages):** the old `page-banner` (leaves photo, white H1) is replaced by the homepage hero parts in `css/iw.css` (`.iw-hero--page`). Photo heroes (`.iw-hero--photo`, image right with the cream fade, leaf strip, preloaded 800w/1600w srcset via the Netlify image CDN) on ND, MN, Fargo-Moorhead, anxiety, trauma, EMDR and CPT; cream band (`.iw-hero--band`) on the other 20. Eyebrow labels reuse the nav group names (*Services*, *Areas Served*, *Get Started*, *Resources*, *About*, *Blog*; *Legal* on privacy/terms). One red booking button (the homepage hero's widget button) on service, state and booking pages; none on privacy, terms, contact, appointment-request, blog index, blog posts or mental-health-links. H1s byte-identical; only the H1 and the first intro line moved into the hero (the *Deirdre Kuvaas, LPCC, offers online...* line on 10 service pages, the Fargo-Moorhead tagline, the byline/date on the 4 blog posts). On `/emdr/` the intro line sat under the H2 *EMDR: Resetting Your System*; it moved into the hero like the others. `404.html` (protected) keeps its old banner.
+  - **SimplePractice widget:** `integration-1.0.js` no longer loads with the page; `js/main.js` loads it on the first pointerdown, touchstart, keydown or scroll. A booking click before it has run is held and replayed once it loads (widget opens); on a load error or after 4s the button's href to the booking site is followed. `consult_click` fires once per click.
+  - **GA4:** see the GA4 entry above (interaction-gated loading).
+  - **Footer:** *Good Faith Estimate (No Surprises Act)* added to the legal row on all 29 pages (footer byte-identical), linking to `/rates-insurance/#good-faith-estimate`; that id added to the *Your Right to a Good Faith Estimate* H3.
+  - **Schema:** homepage `speakable` removed (the only one on the site). The `#hero-description`, `#serving-midwest` and `#faq-insurance` ids stay in the HTML.
+  - **Fonts:** Google Fonts stylesheet and preconnects removed from all 29 pages; Cormorant Garamond self-hosted (see `fonts/` in section 2), Work Sans from the existing `work-sans-latin.woff2`; two font preloads per page. `client-forms/` and `staff/staff-1/` are meta-refresh redirects with no font links.
+  - **Cache busting:** `iw.css?v=20261207` and `main.js?v=20261207` on all 29 pages (`404.html` was the only page still on `main.js?v=20261102`).
+  - **Protected file:** `404.html` changed for the sitewide items only (widget tag removed, fonts, footer link, `?v=`); no hero there.
