@@ -448,3 +448,29 @@ a.btn--primary[href="/appointment-request/"]:focus-visible,
 a.btn--primary[href^="https://deirdre-kuvaas.clientsecure.me"]:focus-visible{outline:2px solid var(--iw-green);outline-offset:3px}
 .iw-close a.spwidget-button:focus-visible{outline-color:#fff}
 .iw-btn--lg.spwidget-button{box-shadow:0 10px 24px rgba(181,47,28,.22)}
+/* ---------- Inner page heroes ----------
+   Same parts as the homepage hero (.iw-hero__bg photo with the cream fade, leaf strip, eyebrow with the
+   red dash, booking button). --photo: service/state pages with a photo. --band: cream band, no photo. */
+.iw-hero--page{font-family:var(--iw-sans);color:var(--iw-text);font-size:17px;line-height:1.65;padding:88px var(--iw-gutter) 96px}
+.iw-hero--photo{min-height:500px;display:flex;align-items:center}
+.iw-hero--photo .iw-hero__grid{width:100%}
+.iw-hero--band{padding:64px var(--iw-gutter) 72px;border-bottom:1px solid var(--iw-border)}
+.iw-hero--page .iw-hero__copy{flex:0 1 660px}
+.iw-hero--page h1{font-family:var(--iw-serif);font-weight:500;color:var(--iw-ink);font-size:clamp(38px,4.2vw,58px);line-height:1.08;letter-spacing:-.01em;margin:0 0 20px;max-width:680px;overflow-wrap:break-word}
+.iw-hero--band h1{font-size:clamp(36px,3.8vw,52px)}
+.iw-hero--page .iw-hero__sub{margin:0 0 30px}
+.iw-hero__meta{margin:0;font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--iw-muted-2)}
+.iw-hero--page .iw-hero__copy>:last-child{margin-bottom:0}
+@media (max-width:1239.98px){
+  .iw-hero--page{padding-top:64px}
+  .iw-hero--band{padding-top:48px;padding-bottom:56px}
+}
+@media (max-width:1000px){
+  .iw-hero--photo{min-height:0;display:block;padding-bottom:180px}
+}
+@media (max-width:600px){
+  .iw-hero--page{padding-top:40px}
+  .iw-hero--photo{padding-bottom:150px}
+  .iw-hero--band{padding-top:36px;padding-bottom:44px}
+  .iw-hero--page .iw-hero__eyebrow{margin-bottom:14px}
+}
