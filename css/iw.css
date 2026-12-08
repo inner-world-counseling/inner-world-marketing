@@ -482,3 +482,7 @@ a.btn--primary[href^="https://deirdre-kuvaas.clientsecure.me"]:focus-visible{out
   .iw-hero--band{padding-top:36px;padding-bottom:44px}
   .iw-hero--page .iw-hero__eyebrow{margin-bottom:14px}
 }
+/* Inner-page text colours (style.css loads first, so these win): the old taupe #9A9085 (3.1:1 on
+   white; breadcrumbs, card text, FAQ toggles) and link brown #96836E (3.6:1; body links) fail
+   WCAG AA contrast. Both now use the site green (#263B2D, 12:1). */
+:root{--color-taupe:var(--iw-green);--color-link:var(--iw-green)}
