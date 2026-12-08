@@ -10,9 +10,65 @@ document.addEventListener("DOMContentLoaded",function(){const e=document.querySe
 // custom parameters, and skips portal links (data-waitlist-exempt).
 window.addEventListener("click", function (e) {
   var a = e.target && e.target.closest ? e.target.closest("a.spwidget-button") : null;
-  if (!a || a.hasAttribute("data-waitlist-exempt")) return;
+  if (!a || a.hasAttribute("data-waitlist-exempt") || a.hasAttribute("data-iw-replay")) return;
   if (typeof gtag === "function") gtag("event", "consult_click");
 }, true);
+
+// SimplePractice widget: integration-1.0.js is loaded once, on the first
+// pointerdown, touchstart, keydown or scroll, instead of on page load (its
+// hidden booking iframe cost ~1.1s of main-thread blocking time). The script
+// binds every [data-spwidget-autobind] button as soon as it runs. Every
+// button keeps its href to the SimplePractice booking site, so booking still
+// works if the script is slow or blocked: a click that arrives before the
+// script has run is held until it loads, then replayed to open the widget,
+// or after 4s (or a load error) the browser goes to the href instead.
+(function () {
+  var SRC = "https://widget-cdn.simplepractice.com/assets/integration-1.0.js";
+  var EVENTS = ["pointerdown", "touchstart", "keydown", "scroll"];
+  var state = "idle"; // idle | loading | ready | failed
+  var waiting = [];
+  function settle(ok) {
+    state = ok ? "ready" : "failed";
+    var q = waiting; waiting = [];
+    q.forEach(function (fn) { fn(ok); });
+  }
+  function load() {
+    if (state !== "idle") return;
+    state = "loading";
+    EVENTS.forEach(function (t) { window.removeEventListener(t, load, true); });
+    var s = document.createElement("script");
+    s.src = SRC;
+    s.async = true;
+    s.onload = function () { settle(true); };
+    s.onerror = function () { settle(false); };
+    document.body.appendChild(s);
+  }
+  EVENTS.forEach(function (t) { window.addEventListener(t, load, { capture: true, passive: true }); });
+
+  window.addEventListener("click", function (e) {
+    if (WAITLIST_ACTIVE || state === "ready" || state === "failed") return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest("a.spwidget-button[data-spwidget-autobind]") : null;
+    if (!a) return;
+    e.preventDefault();
+    load();
+    var done = false;
+    var timer = setTimeout(function () { finish(false); }, 4000);
+    function finish(ok) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (ok && typeof a.onclick === "function") {
+        a.setAttribute("data-iw-replay", "");
+        a.click();
+        a.removeAttribute("data-iw-replay");
+      } else {
+        window.location.href = a.href;
+      }
+    }
+    waiting.push(finish);
+  }, true);
+})();
 
 // Header dropdowns (desktop). Hover and :focus-within open them in CSS; the
 // buttons also toggle them for click, touch and keyboard users and keep

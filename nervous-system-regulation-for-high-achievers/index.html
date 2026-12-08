@@ -26,14 +26,12 @@
     @font-face { font-family: 'Work Sans'; font-style: normal; font-weight: 300 600; font-display: swap; src: url('/fonts/work-sans-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   </style>
   <link rel="stylesheet" href="/css/style.css?v=20261127">
-<link href="/css/iw.css?v=20261205" rel="stylesheet"/>
-<!-- Fonts: Cormorant Garamond (headings) + Work Sans (body) -->
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="/css/iw.css?v=20261207" rel="stylesheet"/>
+<!-- Fonts: self-hosted Cormorant Garamond (headings) + Work Sans (body), @font-face in iw.css -->
+<link rel="preload" href="/fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
   <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="preload" as="image" href="/images/hero-banner-leaves.webp" fetchpriority="high">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -340,17 +338,22 @@
     </div>
   </nav>
 
-  <section class="page-banner" style="background-image: url('/images/hero-banner-leaves.webp');" role="img" aria-label="Lush green leaves macro shot representing growth and mental wellness.">
-    <div class="container">
-      <h1 class="page-banner__title">Nervous System Regulation for High Achievers: Your Window of Tolerance</h1>
-    </div>
-  </section>
+<!-- ========== HERO ========== -->
+<section class="iw-hero iw-hero--page iw-hero--band">
+<img class="iw-hero__leaf" src="/images/botanical-leaf-strip.webp" alt="" aria-hidden="true" width="94" height="508" loading="lazy" decoding="async"/>
+<div class="iw-hero__grid">
+<div class="iw-hero__copy">
+<p class="iw-eyebrow iw-hero__eyebrow">Blog</p>
+<h1>Nervous System Regulation for High Achievers: Your Window of Tolerance</h1>
+<p class="iw-hero__meta">By Deirdre Kuvaas, LPCC &middot; May 4, 2026 &middot; 4 min read</p>
+</div>
+</div>
+</section>
 
   <main id="main-content" tabindex="-1">
     <section class="section">
       <div class="container">
         <div class="content-area">
-          <p class="blog-card__meta">By Deirdre Kuvaas, LPCC &middot; May 4, 2026 &middot; 4 min read</p>
           <p>Think of your nervous system as having a &ldquo;Window of Tolerance.&rdquo; When you are inside this window, you are resilient, focused, and can handle stress. High achievers often operate right at the very ceiling of this window, meaning it takes almost nothing to push them into a dysregulated state.</p>
           <h2>The Three Main States</h2>
           <p>Polyvagal theory offers a useful framework here: it describes your system as generally moving through three zones:</p>
@@ -494,26 +497,37 @@
 <p>Licensed to provide professional clinical counseling via telehealth to residents of North Dakota, Minnesota, and Ohio. Providing specialized telehealth psychotherapy for residents across the Midwest and beyond, including Minneapolis, Maple Grove, and Rochester, MN; <a href="/fargo-moorhead-therapy/">Fargo</a> and Bismarck, ND; and Columbus and Cleveland, OH.</p>
 <div class="iw-footer__legal">
 <span>Copyright © 2026 Inner World Counseling Services, PLLC</span>
-<span class="iw-footer__legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/assets/privacy-practices-2.pdf" target="_blank" rel="noopener noreferrer">Notice of Privacy Practices (Updated April 2026)</a></span>
+<span class="iw-footer__legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/assets/privacy-practices-2.pdf" target="_blank" rel="noopener noreferrer">Notice of Privacy Practices (Updated April 2026)</a><a href="/rates-insurance/#good-faith-estimate">Good Faith Estimate (No Surprises Act)</a></span>
 </div>
 </div>
 </footer>
 
-  <script src="https://widget-cdn.simplepractice.com/assets/integration-1.0.js" defer></script>
-  <script src="/js/main.js?v=20261127" defer></script>
+  <script src="/js/main.js?v=20261207" defer></script>
   <script src="https://member.psychologytoday.com/verified-seal.js" type="text/javascript" defer data-badge="13" data-id="1073735" data-code="aHR0cHM6Ly93d3cucHN5Y2hvbG9neXRvZGF5LmNvbS9hcGkvdmVyaWZpZWQtc2VhbC9zZWFscy8xMy9wcm9maWxlLzEwNzM3MzU/Y2FsbGJhY2s9c3hjYWxsYmFjaw=="></script>
   <script>
     (function () {
       if (!/(^|\.)deirdrekuvaas\.com$/.test(location.hostname)) return;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-KR0PGMD050';
-      document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){ dataLayer.push(arguments); }
-      window.gtag = gtag;
-      gtag('js', new Date());
-      gtag('config', 'G-KR0PGMD050');
+      // GA4 loads (and sends page_view) only after the first real interaction,
+      // so visits that never interact (bots) are not counted. Events sent after
+      // that, like consult_click, queue in dataLayer until gtag.js arrives.
+      // click covers assistive tech that activates a link without key/pointer events.
+      var EVENTS = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'click'];
+      var started = false;
+      function start() {
+        if (started) return;
+        started = true;
+        EVENTS.forEach(function (t) { window.removeEventListener(t, start, true); });
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'G-KR0PGMD050');
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-KR0PGMD050';
+        document.head.appendChild(s);
+      }
+      EVENTS.forEach(function (t) { window.addEventListener(t, start, { capture: true, passive: true }); });
     })();
   </script>
 

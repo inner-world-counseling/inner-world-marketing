@@ -1,7 +1,15 @@
 /* Inner World Counseling: shared design (header, nav, mobile menu, footer,
    buttons, cards, hero, typography). Loaded on every page after style.css
    (inner pages) or on its own (homepage). Fonts: Cormorant Garamond for
-   headings, Work Sans for body, from Google Fonts with display=swap. */
+   headings, Work Sans for body, self-hosted in /fonts/ (latin subset, OFL;
+   license files alongside) with font-display: swap. */
+
+/* Self-hosted fonts (latin subset, from Google Fonts; SIL OFL 1.1, see /fonts/OFL-*.txt).
+   Both families are variable fonts: one file covers every weight used. Work Sans uses the
+   same file as the inline @font-face blocks on the inner pages, so it downloads once. */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url('/fonts/cormorant-garamond-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url('/fonts/cormorant-garamond-italic-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Work Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('/fonts/work-sans-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
   --iw-serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
@@ -448,3 +456,33 @@ a.btn--primary[href="/appointment-request/"]:focus-visible,
 a.btn--primary[href^="https://deirdre-kuvaas.clientsecure.me"]:focus-visible{outline:2px solid var(--iw-green);outline-offset:3px}
 .iw-close a.spwidget-button:focus-visible{outline-color:#fff}
 .iw-btn--lg.spwidget-button{box-shadow:0 10px 24px rgba(181,47,28,.22)}
+/* ---------- Inner page heroes ----------
+   Same parts as the homepage hero (.iw-hero__bg photo with the cream fade, leaf strip, eyebrow with the
+   red dash, booking button). --photo: service/state pages with a photo. --band: cream band, no photo. */
+.iw-hero--page{font-family:var(--iw-sans);color:var(--iw-text);font-size:17px;line-height:1.65;padding:88px var(--iw-gutter) 96px}
+.iw-hero--photo{min-height:500px;display:flex;align-items:center}
+.iw-hero--photo .iw-hero__grid{width:100%}
+.iw-hero--band{padding:64px var(--iw-gutter) 72px;border-bottom:1px solid var(--iw-border)}
+.iw-hero--page .iw-hero__copy{flex:0 1 660px}
+.iw-hero--page h1{font-family:var(--iw-serif);font-weight:500;color:var(--iw-ink);font-size:clamp(38px,4.2vw,58px);line-height:1.08;letter-spacing:-.01em;margin:0 0 20px;max-width:680px;overflow-wrap:break-word}
+.iw-hero--band h1{font-size:clamp(36px,3.8vw,52px)}
+.iw-hero--page .iw-hero__sub{margin:0 0 30px}
+.iw-hero__meta{margin:0;font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--iw-muted-2)}
+.iw-hero--page .iw-hero__copy>:last-child{margin-bottom:0}
+@media (max-width:1239.98px){
+  .iw-hero--page{padding-top:64px}
+  .iw-hero--band{padding-top:48px;padding-bottom:56px}
+}
+@media (max-width:1000px){
+  .iw-hero--photo{min-height:0;display:block;padding-bottom:180px}
+}
+@media (max-width:600px){
+  .iw-hero--page{padding-top:40px}
+  .iw-hero--photo{padding-bottom:150px}
+  .iw-hero--band{padding-top:36px;padding-bottom:44px}
+  .iw-hero--page .iw-hero__eyebrow{margin-bottom:14px}
+}
+/* Inner-page text colours (style.css loads first, so these win): the old taupe #9A9085 (3.1:1 on
+   white; breadcrumbs, card text, FAQ toggles) and link brown #96836E (3.6:1; body links) fail
+   WCAG AA contrast. Both now use the site green (#263B2D, 12:1). */
+:root{--color-taupe:var(--iw-green);--color-link:var(--iw-green)}

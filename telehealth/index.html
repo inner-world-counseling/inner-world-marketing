@@ -62,17 +62,15 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="/css/style.css?v=20261127">
-<link href="/css/iw.css?v=20261205" rel="stylesheet"/>
-<!-- Fonts: Cormorant Garamond (headings) + Work Sans (body) -->
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="/css/iw.css?v=20261207" rel="stylesheet"/>
+<!-- Fonts: self-hosted Cormorant Garamond (headings) + Work Sans (body), @font-face in iw.css -->
+<link rel="preload" href="/fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin/>
 
   <!-- Schema.org Breadcrumb -->
   <!-- Structured Data: MedicalBusiness + Person -->
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
 <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="preload" as="image" href="/images/hero-banner-leaves.webp" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -409,19 +407,26 @@
     </div>
   </nav>
 
-  <!-- ========== PAGE BANNER ========== -->
-  <section class="page-banner" style="background-image: url('/images/hero-banner-leaves.webp');" fetchpriority="high" role="img" aria-label="Lush green leaves macro shot representing growth and mental wellness." loading="eager" fetchpriority="high">
-    <div class="container">
-      <h1 class="page-banner__title">How Online Therapy Works</h1>
-    </div>
-  </section>
+<!-- ========== HERO ========== -->
+<section class="iw-hero iw-hero--page iw-hero--band">
+<img class="iw-hero__leaf" src="/images/botanical-leaf-strip.webp" alt="" aria-hidden="true" width="94" height="508" loading="lazy" decoding="async"/>
+<div class="iw-hero__grid">
+<div class="iw-hero__copy">
+<p class="iw-eyebrow iw-hero__eyebrow">Services</p>
+<h1>How Online Therapy Works</h1>
+<p class="iw-hero__sub">Deirdre Kuvaas, LPCC, offers online therapy for adults in North Dakota and Minnesota through secure video sessions.</p>
+<div class="iw-hero__ctas">
+<a href="https://deirdre-kuvaas.clientsecure.me" class="iw-btn iw-btn--lg spwidget-button" data-spwidget-scope-id="2fc241c4-0b68-49a2-96dc-4239833e7127" data-spwidget-scope-uri="deirdre-kuvaas" data-spwidget-application-id="7c72cb9f9a9b913654bb89d6c7b4e71a77911b30192051da35384b4d0c6d505b" data-spwidget-type="OAR" data-spwidget-scope-global data-spwidget-autobind rel="noopener noreferrer">Schedule a Free 15-&#8288;Minute Consultation</a>
+</div>
+</div>
+</div>
+</section>
 
   <!-- ========== MAIN CONTENT ========== -->
   <main id="main-content" tabindex="-1">
     <section class="section">
 <div class="container">
 
-<p>Deirdre Kuvaas, LPCC, offers online therapy for adults in North Dakota and Minnesota through secure video sessions.</p>
 <p>Looking for your state? See <a href="/north-dakota-telehealth-therapy/">online therapy in North Dakota</a> or <a href="/minnesota-telehealth-therapy/">online therapy in Minnesota</a>. Live in the metro? See <a href="/fargo-moorhead-therapy/">online therapy in Fargo-Moorhead</a>. I'm also licensed in <a href="/ohio-telehealth-therapy/">Ohio</a>.</p>
 
 <h2>How does online therapy work?</h2>
@@ -545,14 +550,12 @@
 <p>Licensed to provide professional clinical counseling via telehealth to residents of North Dakota, Minnesota, and Ohio. Providing specialized telehealth psychotherapy for residents across the Midwest and beyond, including Minneapolis, Maple Grove, and Rochester, MN; <a href="/fargo-moorhead-therapy/">Fargo</a> and Bismarck, ND; and Columbus and Cleveland, OH.</p>
 <div class="iw-footer__legal">
 <span>Copyright © 2026 Inner World Counseling Services, PLLC</span>
-<span class="iw-footer__legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/assets/privacy-practices-2.pdf" target="_blank" rel="noopener noreferrer">Notice of Privacy Practices (Updated April 2026)</a></span>
+<span class="iw-footer__legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/assets/privacy-practices-2.pdf" target="_blank" rel="noopener noreferrer">Notice of Privacy Practices (Updated April 2026)</a><a href="/rates-insurance/#good-faith-estimate">Good Faith Estimate (No Surprises Act)</a></span>
 </div>
 </div>
 </footer>
 
-  <!-- SimplePractice Widget Script -->
-  <script src="https://widget-cdn.simplepractice.com/assets/integration-1.0.js" defer></script>
-  <script src="/js/main.js?v=20261127" defer></script>
+  <script src="/js/main.js?v=20261207" defer></script>
 
   <!-- Psychology Today Verified Seal -->
   <script src="https://member.psychologytoday.com/verified-seal.js" type="text/javascript" defer data-badge="13" data-id="1073735" data-code="aHR0cHM6Ly93d3cucHN5Y2hvbG9neXRvZGF5LmNvbS9hcGkvdmVyaWZpZWQtc2VhbC9zZWFscy8xMy9wcm9maWxlLzEwNzM3MzU/Y2FsbGJhY2s9c3hjYWxsYmFjaw=="></script>
@@ -561,15 +564,27 @@
   <script>
     (function () {
       if (!/(^|\.)deirdrekuvaas\.com$/.test(location.hostname)) return;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-KR0PGMD050';
-      document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){ dataLayer.push(arguments); }
-      window.gtag = gtag;
-      gtag('js', new Date());
-      gtag('config', 'G-KR0PGMD050');
+      // GA4 loads (and sends page_view) only after the first real interaction,
+      // so visits that never interact (bots) are not counted. Events sent after
+      // that, like consult_click, queue in dataLayer until gtag.js arrives.
+      // click covers assistive tech that activates a link without key/pointer events.
+      var EVENTS = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'click'];
+      var started = false;
+      function start() {
+        if (started) return;
+        started = true;
+        EVENTS.forEach(function (t) { window.removeEventListener(t, start, true); });
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'G-KR0PGMD050');
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-KR0PGMD050';
+        document.head.appendChild(s);
+      }
+      EVENTS.forEach(function (t) { window.addEventListener(t, start, { capture: true, passive: true }); });
     })();
   </script>
 </body>
