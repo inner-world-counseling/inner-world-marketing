@@ -440,8 +440,20 @@
             <p>Deirdre Kuvaas, LPCC, is a Licensed Professional Clinical Counselor with specialized training in trauma and addiction. She holds active licensure in North Dakota and is passionate about helping professionals and other adults who are tired of just "getting by."</p>
             <p><strong>NPI:</strong> 1881112399</p>
             <p><strong>Licensed in North Dakota:</strong> 1330-10-15-23-548 (<a href="https://www.ndbce.org/PDFs/counselor-list.pdf" target="_blank" rel="noopener noreferrer" aria-label="Verify North Dakota LPCC license 1330-10-15-23-548 on the North Dakota Board of Counselor Examiners licensed counselor roster PDF (opens in a new tab)">Verify: state roster PDF</a>)</p>
+            <p>My practice is based in the Fargo-Moorhead area, where I've lived since 2011, and every session is online, so where you live in North Dakota doesn't matter. If you're in Fargo, West Fargo or nearby, see my <a href="/fargo-moorhead-therapy/">Fargo-Moorhead page</a>.</p>
         
         </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>What to expect</h2>
+        <ol>
+          <li><strong>Book online.</strong> Choose a free 15-minute consultation to see if we're a good fit, or book a Diagnostic Assessment to start right away.</li>
+          <li><strong>Hear back quickly.</strong> I reply to consultation requests within one business day, and scheduling happens through a secure client portal.</li>
+          <li><strong>Meet over secure video.</strong> Join from home, your home office or anywhere private, as long as you're in North Dakota during the session.</li>
+        </ol>
       </div>
     </section>
 
@@ -505,7 +517,7 @@
           <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
             <h3 itemprop="name">Is telehealth therapy available throughout North Dakota?</h3>
             <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-              <p itemprop="text">Yes. Inner World Counseling Services provides telehealth therapy to adults throughout North Dakota including Fargo, Bismarck, Grand Forks, Minot, Dickinson, Williston, Jamestown, and all surrounding communities. As long as you are physically located in North Dakota during your session, you can access care regardless of where you live in the state.</p>
+              <p itemprop="text">Yes. Inner World Counseling Services provides telehealth therapy to adults throughout North Dakota including Fargo, Bismarck, Grand Forks, Minot, Dickinson, Williston, Jamestown, Wahpeton, and all surrounding communities. As long as you are physically located in North Dakota during your session, you can access care regardless of where you live in the state.</p>
             </div>
           </div>
 
@@ -541,6 +553,13 @@
             <h3 itemprop="name">Do you accept Blue Cross Blue Shield of North Dakota?</h3>
             <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
               <p itemprop="text">Yes. I'm in-network with Blue Cross Blue Shield of North Dakota, Sanford Health Plan, and UnitedHealthcare/Optum/Medica/UMR. See <a href="/rates-insurance/">Rates &amp; Insurance</a> for the full current list, or ask during your free consultation and we'll verify your coverage together.</p>
+            </div>
+          </div>
+
+          <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <h3 itemprop="name">What if I need medication, or I'm moving out of state?</h3>
+            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text">I don't prescribe medication, but with your permission I can help you find a prescriber and coordinate with them. If you move to a state where I'm not licensed, I can use my referral network and other resources to help you find a counselor there.</p>
             </div>
           </div>
 
@@ -630,6 +649,14 @@
   <script>
     (function () {
       if (!/(^|\.)deirdrekuvaas\.com$/.test(location.hostname)) return;
+      // ?internal=1 marks this browser as internal and GA never loads on it;
+      // ?internal=0 clears the mark. If storage is unavailable, GA loads as normal.
+      try {
+        var internal = new URLSearchParams(location.search).get('internal');
+        if (internal === '1') localStorage.setItem('iw_internal', '1');
+        else if (internal === '0') localStorage.removeItem('iw_internal');
+        if (localStorage.getItem('iw_internal') === '1') return;
+      } catch (e) {}
       // GA4 loads (and sends page_view) only after the first real interaction,
       // so visits that never interact (bots) are not counted. Events sent after
       // that, like consult_click, queue in dataLayer until gtag.js arrives.
