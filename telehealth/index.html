@@ -564,6 +564,14 @@
   <script>
     (function () {
       if (!/(^|\.)deirdrekuvaas\.com$/.test(location.hostname)) return;
+      // ?internal=1 marks this browser as internal and GA never loads on it;
+      // ?internal=0 clears the mark. If storage is unavailable, GA loads as normal.
+      try {
+        var internal = new URLSearchParams(location.search).get('internal');
+        if (internal === '1') localStorage.setItem('iw_internal', '1');
+        else if (internal === '0') localStorage.removeItem('iw_internal');
+        if (localStorage.getItem('iw_internal') === '1') return;
+      } catch (e) {}
       // GA4 loads (and sends page_view) only after the first real interaction,
       // so visits that never interact (bots) are not counted. Events sent after
       // that, like consult_click, queue in dataLayer until gtag.js arrives.

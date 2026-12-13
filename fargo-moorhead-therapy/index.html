@@ -359,6 +359,14 @@
             "@type": "Answer",
             "text": "Yes. EMDR works over secure telehealth, and I provide it to adults in Fargo, Moorhead, West Fargo, and across the metro, on either side of the state line. Learn more on the EMDR therapy page."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I need medication, or I’m moving out of state?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I don’t prescribe medication, but with your permission I can help you find a prescriber and coordinate with them. If you move to a state where I’m not licensed, I can use my referral network and other resources to help you find a counselor there."
+          }
         }
       ]
     }
@@ -499,6 +507,8 @@
 
       <p>Licensed only in North Dakota? You can&rsquo;t see the person who lives in Moorhead. Licensed only in Minnesota? The person in West Fargo is out of reach.</p>
 
+      <p>I&rsquo;m <a href="/rates-insurance/">in network</a> with Blue Cross Blue Shield on both sides of the river (BCBS of North Dakota and Blue Cross and Blue Shield of Minnesota), with UnitedHealthcare, Optum, Medica and UMR in both states, and with Sanford Health Plan in North Dakota.</p>
+
       <p>I hold active clinical licenses in both states. If you live on one side and work on the other, if your family is split across the river, if you&rsquo;re moving from Fargo to Dilworth in the spring, none of that has to interrupt your therapy.</p>
 
       <h2>Who I work with</h2>
@@ -510,6 +520,8 @@
            Deirdre has confirmed the framing. See docs/repo-audit.md. -->
 
       <p>If you have spent years being fine, this is the work of finding out what is underneath that.</p>
+
+      <p>I work with adults 18 and up in individual sessions. I&rsquo;ve lived in the Fargo-Moorhead area since 2011, so I know the metro, its winters and its commutes firsthand.</p>
 
       <h2>What the state line actually means</h2>
 
@@ -538,9 +550,23 @@
 
       <p>For coverage details, see <a href="/rates-insurance/">Rates &amp; Insurance</a>.</p>
 
+      <p>No drive across the river, no I-94 or I-29 traffic, and no winter roads to plan around. If you work from home, you can go from your workday to your session without leaving the house. All you need is a private space and a reliable connection.</p>
+
+      <h3>Online EMDR therapy in Fargo-Moorhead</h3>
+
+      <p>EMDR works over secure video using a digital bilateral stimulation tool on screen, so you don&rsquo;t need any equipment. I offer it to adults in Fargo, West Fargo, Moorhead and across the metro, on either side of the state line. Learn more on my <a href="/emdr/">EMDR therapy page</a>.</p>
+
+      <h2>What to expect</h2>
+
+      <ol>
+        <li><strong>Book online.</strong> Choose a free 15-minute consultation to see if we&rsquo;re a good fit, or book a Diagnostic Assessment to start right away.</li>
+        <li><strong>Hear back quickly.</strong> I reply to consultation requests within one business day, and scheduling happens through a secure client portal.</li>
+        <li><strong>Meet over secure video.</strong> Join from home, your home office or anywhere private, as long as you&rsquo;re in North Dakota or Minnesota during the session.</li>
+      </ol>
+
       <h2>Serving the Fargo-Moorhead metro</h2>
 
-      <p>I work with adults across the metro: Fargo, West Fargo, and Horace on the North Dakota side; Moorhead and Dilworth on the Minnesota side. Because sessions are virtual, I also see clients elsewhere in <a href="/north-dakota-telehealth-therapy/">North Dakota</a> and <a href="/minnesota-telehealth-therapy/">Minnesota</a>, along with Ohio.</p>
+      <p>I work with adults across the metro: Fargo, West Fargo, Horace and Harwood (Cass County) on the North Dakota side; Moorhead, Dilworth and Glyndon (Clay County) on the Minnesota side. Because sessions are virtual, I also see clients elsewhere in <a href="/north-dakota-telehealth-therapy/">North Dakota</a> and <a href="/minnesota-telehealth-therapy/">Minnesota</a>, along with Ohio.</p>
 
       <h2>Fargo-Moorhead FAQs</h2>
 
@@ -578,6 +604,12 @@
         <h3 class="faq-item__question">Can I do EMDR therapy online from Fargo or Moorhead?</h3>
         <div class="faq-item__answer">
           <p>Yes. EMDR works over secure telehealth, and I provide it to adults in Fargo, Moorhead, West Fargo, and across the metro, on either side of the state line. Learn more on the <a href="/emdr/">EMDR therapy page</a>.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-item__question">What if I need medication, or I&rsquo;m moving out of state?</h3>
+        <div class="faq-item__answer">
+          <p>I don&rsquo;t prescribe medication, but with your permission I can help you find a prescriber and coordinate with them. If you move to a state where I&rsquo;m not licensed, I can use my referral network and other resources to help you find a counselor there.</p>
         </div>
       </div>
 
@@ -666,6 +698,14 @@
   <script>
     (function () {
       if (!/(^|\.)deirdrekuvaas\.com$/.test(location.hostname)) return;
+      // ?internal=1 marks this browser as internal and GA never loads on it;
+      // ?internal=0 clears the mark. If storage is unavailable, GA loads as normal.
+      try {
+        var internal = new URLSearchParams(location.search).get('internal');
+        if (internal === '1') localStorage.setItem('iw_internal', '1');
+        else if (internal === '0') localStorage.removeItem('iw_internal');
+        if (localStorage.getItem('iw_internal') === '1') return;
+      } catch (e) {}
       // GA4 loads (and sends page_view) only after the first real interaction,
       // so visits that never interact (bots) are not counted. Events sent after
       // that, like consult_click, queue in dataLayer until gtag.js arrives.
