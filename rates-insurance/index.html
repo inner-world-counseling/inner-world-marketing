@@ -62,7 +62,7 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="/css/style.css?v=20261127">
-<link href="/css/iw.css?v=20261207" rel="stylesheet"/>
+<link href="/css/iw.css?v=20261214" rel="stylesheet"/>
 <!-- Fonts: self-hosted Cormorant Garamond (headings) + Work Sans (body), @font-face in iw.css -->
 <link rel="preload" href="/fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin/>
@@ -318,7 +318,7 @@
   <!-- ========== UTILITY BAR ========== -->
 <div class="iw-util">
 <div class="iw-util__inner">
-<span class="iw-util__status"><span class="iw-dot" aria-hidden="true"></span>Currently accepting new clients. I reply to consultation requests within 1 business day.</span>
+<span class="iw-util__status"><span class="iw-dot" aria-hidden="true"></span><span>Currently accepting new clients. <a href="https://deirdre-kuvaas.clientsecure.me" class="spwidget-button" data-spwidget-scope-id="2fc241c4-0b68-49a2-96dc-4239833e7127" data-spwidget-scope-uri="deirdre-kuvaas" data-spwidget-application-id="7c72cb9f9a9b913654bb89d6c7b4e71a77911b30192051da35384b4d0c6d505b" data-spwidget-type="OAR" data-spwidget-scope-global data-spwidget-autobind rel="noopener noreferrer">See next available times</a> &middot; I reply to consultation requests within 1 business day.</span></span>
 <span class="iw-util__links"><a href="tel:+17014047895" aria-label="Call (701) 404-7895">(701) 404-7895</a><a href="https://deirdre-kuvaas.clientsecure.me" rel="noopener noreferrer" data-waitlist-exempt>Client Portal</a></span>
 </div>
 </div>
@@ -582,8 +582,50 @@
 
   <script src="/js/main.js?v=20261207" defer></script>
 
-  <!-- Psychology Today Verified Seal -->
-  <script src="https://member.psychologytoday.com/verified-seal.js" type="text/javascript" defer data-badge="13" data-id="1073735" data-code="aHR0cHM6Ly93d3cucHN5Y2hvbG9neXRvZGF5LmNvbS9hcGkvdmVyaWZpZWQtc2VhbC9zZWFscy8xMy9wcm9maWxlLzEwNzM3MzU/Y2FsbGJhY2s9c3hjYWxsYmFjaw=="></script>
+  <!-- Psychology Today Verified Seal: loads after the first interaction, into #pt-verified-seal -->
+  <script>
+    (function () {
+      var EVENTS = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'click'];
+      var started = false;
+      function start() {
+        if (started) return;
+        started = true;
+        EVENTS.forEach(function (t) { window.removeEventListener(t, start, true); });
+        var box = document.getElementById('pt-verified-seal');
+        if (!box) return;
+        // verified-seal.js paints the badge onto the element just before its
+        // own <script>, so the link goes in first.
+        var a = document.createElement('a');
+        a.href = 'https://www.psychologytoday.com/us/therapists/deirdre-kuvaas-fargo-nd/1073735';
+        a.rel = 'noopener noreferrer';
+        a.setAttribute('aria-label', 'Verified by Psychology Today');
+        var s = document.createElement('script');
+        s.setAttribute('data-badge', '13');
+        s.setAttribute('data-id', '1073735');
+        s.setAttribute('data-code', 'aHR0cHM6Ly93d3cucHN5Y2hvbG9neXRvZGF5LmNvbS9hcGkvdmVyaWZpZWQtc2VhbC9zZWFscy8xMy9wcm9maWxlLzEwNzM3MzU/Y2FsbGJhY2s9c3hjYWxsYmFjaw==');
+        // verified-seal.js does its work in a DOMContentLoaded listener, and
+        // that event has already fired. While it loads, a DOMContentLoaded
+        // listener added by this script (document.currentScript === s) is
+        // called directly instead of being registered. No DOMContentLoaded
+        // event is dispatched, so no other listener runs again.
+        var add = document.addEventListener;
+        document.addEventListener = function (type, fn) {
+          if (type === 'DOMContentLoaded' && document.currentScript === s && typeof fn === 'function') {
+            fn.call(document, { type: 'DOMContentLoaded', target: document });
+            return;
+          }
+          return add.apply(this, arguments);
+        };
+        function restore() { delete document.addEventListener; }
+        s.onload = restore;
+        s.onerror = restore;
+        s.src = 'https://member.psychologytoday.com/verified-seal.js';
+        box.appendChild(a);
+        box.appendChild(s);
+      }
+      EVENTS.forEach(function (t) { window.addEventListener(t, start, { capture: true, passive: true }); });
+    })();
+  </script>
 
   <!-- Google Analytics -->
   <script>
