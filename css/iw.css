@@ -82,6 +82,7 @@ a.iw-btn.spwidget-button:active{color:#fff !important}
 .iw-util__links{display:flex;gap:24px}
 .iw-util a{color:#EEF0E4;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .iw-util a:hover,.iw-util a:focus-visible{color:#fff;text-decoration:underline}
+.iw-util__status a{display:inline;min-height:0;text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- header ---------- */
 .iw-header{background:var(--iw-paper);border-bottom:1px solid rgba(38,59,45,.14);position:sticky;top:0;z-index:50;color:var(--iw-text);transition:box-shadow .2s ease}
@@ -401,7 +402,7 @@ a.iw-btn.spwidget-button:active{color:#fff !important}
 .iw-social a:hover,.iw-social a:focus-visible{background:rgba(217,221,207,.14);color:#fff;text-decoration:none}
 .iw-footer__crisis{margin:0}
 .iw-footer__crisis a{text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:13px 0;margin:-10px 0;vertical-align:baseline}
-.iw-footer__seal{margin-top:16px}
+.iw-footer__seal{margin-top:16px;min-height:46px}
 .iw-footer__bottom{max-width:1320px;margin:48px auto 0;padding-top:24px;border-top:1px solid rgba(217,221,207,.2);font-size:13.5px;color:var(--iw-foot-muted);line-height:1.7}
 .iw-footer__bottom p{margin:0 0 14px}
 .iw-footer__bottom a{color:var(--iw-foot-muted);text-decoration:underline;text-underline-offset:2px}
@@ -455,6 +456,10 @@ a.spwidget-button:not([data-spwidget-contact]):focus-visible,
 a.btn--primary[href="/appointment-request/"]:focus-visible,
 a.btn--primary[href^="https://deirdre-kuvaas.clientsecure.me"]:focus-visible{outline:2px solid var(--iw-green);outline-offset:3px}
 .iw-close a.spwidget-button:focus-visible{outline-color:#fff}
+/* The utility-bar "See next available times" link opens the booking widget but reads as text in the bar, not a red button. */
+.iw-util .iw-util__status a.spwidget-button,.iw-util .iw-util__status a.spwidget-button:hover,.iw-util .iw-util__status a.spwidget-button:focus-visible{background:none;border-color:transparent;color:#EEF0E4}
+.iw-util .iw-util__status a.spwidget-button:hover,.iw-util .iw-util__status a.spwidget-button:focus-visible{color:#fff}
+.iw-util .iw-util__status a.spwidget-button:focus-visible{outline-color:#fff}
 .iw-btn--lg.spwidget-button{box-shadow:0 10px 24px rgba(181,47,28,.22)}
 /* ---------- Inner page heroes ----------
    Same parts as the homepage hero (.iw-hero__bg photo with the cream fade, leaf strip, eyebrow with the

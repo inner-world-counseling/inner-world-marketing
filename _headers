@@ -1,5 +1,9 @@
 /*
   X-Robots-Tag: all
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 # Keep the 404 page out of the index. The /* rule above sets "all", which would
 # otherwise contradict the <meta name="robots" content="noindex"> in 404.html.
