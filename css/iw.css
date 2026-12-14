@@ -463,7 +463,7 @@ a.btn--primary[href^="https://deirdre-kuvaas.clientsecure.me"]:focus-visible{out
 .iw-util .iw-util__status a.spwidget-button,.iw-util .iw-util__status a.spwidget-button:hover,.iw-util .iw-util__status a.spwidget-button:focus-visible{background:none;border-color:transparent;color:#EEF0E4}
 .iw-util .iw-util__status a.spwidget-button:hover,.iw-util .iw-util__status a.spwidget-button:focus-visible{color:#fff}
 .iw-util .iw-util__status a.spwidget-button:focus-visible{outline-color:#fff}
-a.spwidget-button.iw-textlink,a.spwidget-button.iw-textlink:hover,a.spwidget-button.iw-textlink:focus-visible{background:none;border-color:transparent;color:var(--color-link)}
+a.spwidget-button.iw-textlink,a.spwidget-button.iw-textlink:hover,a.spwidget-button.iw-textlink:focus-visible{background:none;border-color:transparent;color:var(--color-link);text-decoration:underline;text-underline-offset:2px}
 a.spwidget-button.iw-textlink:hover,a.spwidget-button.iw-textlink:focus-visible{color:var(--color-link-hover)}
 .iw-btn--lg.spwidget-button{box-shadow:0 10px 24px rgba(181,47,28,.22)}
 /* ---------- Inner page heroes ----------
