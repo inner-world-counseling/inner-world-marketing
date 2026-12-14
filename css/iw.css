@@ -456,10 +456,15 @@ a.spwidget-button:not([data-spwidget-contact]):focus-visible,
 a.btn--primary[href="/appointment-request/"]:focus-visible,
 a.btn--primary[href^="https://deirdre-kuvaas.clientsecure.me"]:focus-visible{outline:2px solid var(--iw-green);outline-offset:3px}
 .iw-close a.spwidget-button:focus-visible{outline-color:#fff}
-/* The utility-bar "See next available times" link opens the booking widget but reads as text in the bar, not a red button. */
+/* Booking widget links inside a sentence (the utility-bar "See next available times" link, and .iw-textlink in body copy) open the
+   widget but read as text links, not red buttons. The reset also beats the /contact/ page's inline Contact-widget style,
+   which targets every .spwidget-button (padding, font, radius). */
+.iw-util .iw-util__status a.spwidget-button,a.spwidget-button.iw-textlink{display:inline;padding:0;border:0;border-radius:0;box-shadow:none;font:inherit;letter-spacing:inherit}
 .iw-util .iw-util__status a.spwidget-button,.iw-util .iw-util__status a.spwidget-button:hover,.iw-util .iw-util__status a.spwidget-button:focus-visible{background:none;border-color:transparent;color:#EEF0E4}
 .iw-util .iw-util__status a.spwidget-button:hover,.iw-util .iw-util__status a.spwidget-button:focus-visible{color:#fff}
 .iw-util .iw-util__status a.spwidget-button:focus-visible{outline-color:#fff}
+a.spwidget-button.iw-textlink,a.spwidget-button.iw-textlink:hover,a.spwidget-button.iw-textlink:focus-visible{background:none;border-color:transparent;color:var(--color-link)}
+a.spwidget-button.iw-textlink:hover,a.spwidget-button.iw-textlink:focus-visible{color:var(--color-link-hover)}
 .iw-btn--lg.spwidget-button{box-shadow:0 10px 24px rgba(181,47,28,.22)}
 /* ---------- Inner page heroes ----------
    Same parts as the homepage hero (.iw-hero__bg photo with the cream fade, leaf strip, eyebrow with the
