@@ -1,5 +1,8 @@
-// flip to true to enable the waitlist popup sitewide; flip back to disable
-const WAITLIST_ACTIVE = false;
+// Waitlist mode: the one switch. true = "currently full, with a waitlist"
+// wording and popup sitewide; false = normal booking ("Currently accepting
+// new clients"). The page HTML always holds the normal wording; the
+// waitlist block at the end of this file rewrites it when this is true.
+const WAITLIST_ACTIVE = true;
 
 document.addEventListener("DOMContentLoaded",function(){const e=document.querySelector(".nav-toggle"),t=document.querySelectorAll(".main-nav__list");e&&e.addEventListener("click",function(){t.forEach(function(e){e.classList.toggle("is-open")}),e.classList.toggle("is-active");const n="true"===e.getAttribute("aria-expanded");e.setAttribute("aria-expanded",String(!n))}),document.querySelectorAll(".main-nav__item--has-dropdown > .main-nav__link").forEach(function(e){e.addEventListener("click",function(e){window.innerWidth<=999&&(e.preventDefault(),this.parentElement.classList.toggle("is-open"))})}),document.querySelectorAll(".faq-item__question").forEach(function(e){e.addEventListener("click",function(){const e=this.closest(".faq-item"),t=e.classList.contains("is-open");document.querySelectorAll(".faq-item").forEach(function(e){e.classList.remove("is-open")}),t||e.classList.add("is-open")})})});
 
@@ -171,6 +174,37 @@ window.addEventListener("click", function (e) {
     if (!a || !a.href) return false;
     try { return new URL(a.href, location.href).hostname === PORTAL; } catch (err) { return false; }
   }
+
+  // Wording. main.js is deferred, so the page is parsed by now. Only text
+  // changes: every link keeps its href, classes and data-spwidget-* set.
+  (function () {
+    // Utility bar (all pages): keep the existing booking link, swap the text
+    // around it.
+    document.querySelectorAll(".iw-util__status a.spwidget-button").forEach(function (a) {
+      var span = a.parentNode;
+      a.textContent = "Join the waitlist";
+      while (span.firstChild) span.removeChild(span.firstChild);
+      span.appendChild(document.createTextNode("Currently full, with a waitlist for new clients. "));
+      span.appendChild(a);
+      span.appendChild(document.createTextNode(" · I reply within 1 business day."));
+    });
+    // Booking buttons: every link to the booking site except portal links,
+    // the /contact/ message form, in-sentence text links and the bar above.
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      if (!isPortalLink(a) || a.hasAttribute("data-waitlist-exempt") || a.hasAttribute("data-spwidget-contact")) return;
+      if (a.classList.contains("iw-textlink") || a.closest(".iw-util")) return;
+      var long = a.querySelector(".iw-lbl-long"), short = a.querySelector(".iw-lbl-short");
+      if (long && short) { long.textContent = "Join the Waitlist"; short.textContent = "Waitlist"; }
+      else a.textContent = "Join the Waitlist";
+    });
+    // The explicit claim on /contact/ and /appointment-request/.
+    document.querySelectorAll("main p").forEach(function (p) {
+      if (p.children.length) return;
+      var t = p.textContent;
+      if (t.indexOf("Currently accepting new clients.") !== 0) return;
+      p.textContent = t.replace("Currently accepting new clients.", "I'm currently full and keeping a waitlist for new clients.");
+    });
+  })();
 
   function injectStyles() {
     if (document.getElementById("waitlist-modal-styles")) return;
