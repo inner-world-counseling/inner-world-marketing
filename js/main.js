@@ -49,10 +49,13 @@ window.addEventListener("click", function (e) {
   EVENTS.forEach(function (t) { window.addEventListener(t, load, { capture: true, passive: true }); });
 
   window.addEventListener("click", function (e) {
-    if (WAITLIST_ACTIVE || state === "ready" || state === "failed") return;
+    if (state === "ready" || state === "failed") return;
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target && e.target.closest ? e.target.closest("a.spwidget-button[data-spwidget-autobind]") : null;
     if (!a) return;
+    // In waitlist mode the popup takes booking links; exempt links (the
+    // /contact/ message form) still open their widget as normal.
+    if (WAITLIST_ACTIVE && !a.hasAttribute("data-waitlist-exempt")) return;
     e.preventDefault();
     load();
     var done = false;
