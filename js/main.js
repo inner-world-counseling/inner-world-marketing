@@ -207,6 +207,66 @@ window.addEventListener("click", function (e) {
       if (t.indexOf("Currently accepting new clients.") !== 0) return;
       p.textContent = t.replace("Currently accepting new clients.", "I'm currently full and keeping a waitlist for new clients.");
     });
+    // Free-consultation offers in body copy. The HTML keeps the normal
+    // wording; each element is rewritten only when its whole text matches
+    // one of these exactly (curly quotes folded), so edited copy is left
+    // alone rather than half-rewritten. FAQ answers are never touched: their
+    // visible text must stay identical to the FAQ schema.
+    var FULL = "I'm currently full and keeping a waitlist for new clients.";
+    var NEXT = "I'll reach out personally as soon as the next opening becomes available.";
+    function norm(t) { return t.replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").trim(); }
+    function isFaq(el) { return !!el.closest("[itemprop='text'], [itemprop='acceptedAnswer'], .faq-item, .iw-faq"); }
+    var SENTENCES = {
+      // Ready to Get Started block (17 pages).
+      "Schedule a free 15-minute consultation to see if we are a good fit, or book a full Diagnostic Assessment to get started.": FULL + " Join the waitlist and " + NEXT,
+      // /counseling-for-trauma/
+      "Schedule a free consultation to talk about what you're looking for and ask questions about working together.": FULL + " Join the waitlist and " + NEXT,
+      // /counseling-for-anxiety/
+      "Interested in working together? Schedule a free consultation to talk about what you're looking for and whether we might be a good fit.": "Interested in working together? " + FULL + " Join the waitlist and " + NEXT,
+      // /contact/ and /appointment-request/ "What happens next".
+      "You can start with a free 15-minute consultation to see if we are a good fit, or book a full Diagnostic Assessment to get started.": "You can join the waitlist, and " + NEXT,
+      // /telehealth/ "How does online therapy work?" step 1.
+      "Schedule a free 15-minute consultation or a full intake appointment directly through the online portal.": "Join the waitlist through the online portal, and " + NEXT,
+      // Homepage closing section.
+      "I offer individual online therapy for adults in North Dakota, Minnesota, and Ohio, and a free consultation so we can see whether my approach might be right for you.": "I offer individual online therapy for adults in North Dakota, Minnesota, and Ohio. " + FULL
+    };
+    document.querySelectorAll("main p, main li").forEach(function (el) {
+      if (el.children.length || isFaq(el)) return;
+      var r = SENTENCES[norm(el.textContent)];
+      if (r) el.textContent = r;
+    });
+    // "Book online." steps on /fargo-moorhead-therapy/ and
+    // /north-dakota-telehealth-therapy/ (bold lead-in, then the sentence).
+    document.querySelectorAll("main li").forEach(function (li) {
+      var b = li.firstElementChild;
+      if (li.children.length !== 1 || !b || b.tagName !== "STRONG" || norm(b.textContent) !== "Book online." || isFaq(li)) return;
+      if (norm(li.textContent) !== "Book online. Choose a free 15-minute consultation to see if we're a good fit, or book a Diagnostic Assessment to get started.") return;
+      b.textContent = "Join the waitlist.";
+      while (b.nextSibling) li.removeChild(b.nextSibling);
+      li.appendChild(document.createTextNode(" " + NEXT));
+    });
+    // Homepage "Request a time" step: keep its link, change the words.
+    document.querySelectorAll("main p").forEach(function (p) {
+      var a = p.querySelector("a");
+      if (p.children.length !== 1 || !a || isFaq(p)) return;
+      if (norm(p.textContent) !== "Start with a free 15-minute consultation, or book a full Diagnostic Assessment directly.") return;
+      a.textContent = "Join the waitlist";
+      while (p.firstChild) p.removeChild(p.firstChild);
+      p.appendChild(a);
+      p.appendChild(document.createTextNode(", and " + NEXT));
+    });
+    // Links and buttons that go to /appointment-request/ rather than the
+    // booking site, so the relabelling above does not reach them.
+    var LABELS = {
+      "Schedule Your Free Consultation": "Join the Waitlist",
+      "Request Your Free Consultation": "Join the Waitlist",
+      "a free 15-minute consultation": "joining the waitlist"
+    };
+    document.querySelectorAll("main a[href]").forEach(function (a) {
+      if (a.children.length || a.hasAttribute("data-waitlist-exempt") || isFaq(a)) return;
+      var r = LABELS[norm(a.textContent)];
+      if (r) a.textContent = r;
+    });
   })();
 
   function injectStyles() {
@@ -267,7 +327,19 @@ window.addEventListener("click", function (e) {
     join.type = "button";
     join.className = "waitlist-modal__join";
     join.textContent = "Join the Waitlist";
-    join.addEventListener("click", function () { window.location.href = href; });
+    // GA4: count joins. This block only runs while WAITLIST_ACTIVE is true.
+    // Sent as a beacon so it survives the page unload; navigation waits for
+    // GA's callback for at most 1s, and goes at once if GA is not on the
+    // page (not yet loaded after an interaction, or blocked by ?internal=1).
+    join.addEventListener("click", function () {
+      var gone = false;
+      function go() { if (gone) return; gone = true; window.location.href = href; }
+      if (typeof gtag !== "function") { go(); return; }
+      try {
+        gtag("event", "waitlist_join_click", { transport_type: "beacon", event_callback: go, event_timeout: 1000 });
+      } catch (err) { go(); return; }
+      setTimeout(go, 1200);
+    });
 
     var later = document.createElement("button");
     later.type = "button";
