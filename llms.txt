@@ -13,6 +13,7 @@
 - **North Dakota LPCC License:** 1330-10-15-23-548
 - **Minnesota LPCC License:** 3568
 - **Minnesota LADC License:** 305177
+- **LADC (Minnesota):** substance use concerns may be addressed within individual therapy when clinically appropriate; no standalone substance use treatment or formal evaluations.
 - **Ohio LPCC License:** E.2404393
 - **Training:** EMDR trained; CPT trained
 - **Membership:** EMDRIA (EMDR International Association) member
@@ -30,7 +31,6 @@
 - **Trauma & PTSD:** PTSD; childhood trauma; complex trauma (C-PTSD); relationship or emotional trauma; sexual assault; accidents and sudden events (car accidents, medical emergencies); medical or birth trauma; unresolved trauma from the past
 - **Anxiety:** generalized anxiety and constant worry; overthinking and rumination; stress
 - **Patterns & self-worth:** people-pleasing; boundaries; perfectionism; inner critic and self-criticism; codependency; feeling stuck in the same patterns; relationship struggles (individual therapy, not couples)
-- **Substance use:** substance use counseling (Minnesota only, LADC)
 - **Who I work with:** adults (18+); professionals; high achievers; caregivers; healthcare workers; first responders; teachers and educators
 
 ## Treatment approaches
